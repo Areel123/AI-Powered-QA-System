@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+ENV/
+env/
+
+# Environment Variables (CRITICAL)
+.env
+backend/.env
+
+# Local Data & Logs (MLOps)
+backend/uploads/
+backend/rag_metrics.jsonl
+backend/user_feedback.jsonl
+*.log
+
+# Docker
+.docker/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

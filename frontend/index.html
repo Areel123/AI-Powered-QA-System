@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuBrain | AI-Powered Document Q&A</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="logo">DocuBrain</div>
+        
+        <div class="status-section">
+            <div id="backend-status" class="status-badge offline">
+                <i class="fas fa-circle"></i> Connecting...
+            </div>
+        </div>
+
+        <div class="upload-section">
+            <h3 style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted);">UPLOAD DOCUMENT</h3>
+            <div class="upload-card" id="dropZone">
+                <input type="file" id="fileInput" accept=".pdf">
+                <label for="fileInput" class="upload-label">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>Drop PDF here or click</span>
+                    <small style="font-size: 0.7rem;">Only PDF supported</small>
+                </label>
+            </div>
+            <div id="uploadStatus" style="margin-top: 1rem; font-size: 0.8rem;"></div>
+            
+            <div id="documentListSection" style="margin-top: 2rem;">
+                <h3 style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted);">INDEXED DOCUMENTS</h3>
+                <div id="documentList" class="document-list">
+                    <!-- Documents will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section" style="margin-top: auto; display: flex; flex-direction: column; gap: 1rem;">
+            <a href="admin.html" class="doc-item" style="text-decoration: none; color: inherit; background: rgba(99, 102, 241, 0.1); border: 1px solid var(--primary);">
+                <i class="fas fa-chart-line"></i> Admin Dashboard
+            </a>
+            <p style="font-size: 0.75rem; color: var(--text-muted);">
+                Powered by Groq Llama-3 & Pinecone
+            </p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="chat-container" id="chatContainer">
+            <div class="message bot-message">
+                Hello! Upload a PDF document and ask me anything about its content.
+            </div>
+        </div>
+
+        <div class="input-area">
+            <div class="input-wrapper">
+                <input type="text" id="questionInput" placeholder="Ask a question about your documents..." autocomplete="off">
+                <button id="sendBtn" onclick="askQuestion()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuBrain Admin | MLOps Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .charts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            padding: 0 2rem 2rem 2rem;
+        }
+        .chart-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body style="flex-direction: column; overflow-y: auto;">
+    <header style="padding: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1 class="logo">Admin Dashboard</h1>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Monitoring RAGAS metrics and System Performance</p>
+        </div>
+        <a href="index.html" class="button" style="text-decoration: none; background: rgba(255,255,255,0.05); padding: 0.75rem 1.5rem; border-radius: 0.5rem; color: white;">
+            <i class="fas fa-arrow-left"></i> Back to Chat
+        </a>
+    </header>
+
+    <div class="dashboard-grid">
+        <div class="stat-card">
+            <div class="stat-label">Total Queries</div>
+            <div class="stat-value" id="totalQueries">-</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Avg Latency</div>
+            <div class="stat-value" id="avgLatency">-</div>
+            <div class="stat-label">Seconds</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Avg Faithfulness</div>
+            <div class="stat-value" id="avgFaith">-</div>
+            <div class="stat-label">RAGAS Score</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Avg Relevance</div>
+            <div class="stat-value" id="avgRel">-</div>
+            <div class="stat-label">RAGAS Score</div>
+        </div>
+    </div>
+
+    <div class="charts-container">
+        <div class="chart-card">
+            <h3 style="margin-bottom: 1rem;">Latency Trends (ms)</h3>
+            <canvas id="latencyChart"></canvas>
+        </div>
+        <div class="chart-card">
+            <h3 style="margin-bottom: 1rem;">Quality Scores (0-1)</h3>
+            <canvas id="qualityChart"></canvas>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
