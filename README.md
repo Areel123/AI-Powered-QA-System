@@ -23,7 +23,7 @@ DocuBrain is a production-ready Retrieval-Augmented Generation (RAG) system that
 - **Vector DB**: Pinecone
 - **Embeddings**: Sentence-Transformers (`all-MiniLM-L6-v2`)
 - **Backend**: FastAPI (Python 3.10)
-- **Frontend**: HTML5, Vanilla CSS, JavaScript (ES6+), Chart.js, Marked.js
+- **Frontend**: HTML5, Vanilla CSS, JavaScript (ES6+)
 - **Containerization**: Docker & Docker Compose
 
 ## 📦 Installation & Setup
@@ -47,9 +47,6 @@ DocuBrain is a production-ready Retrieval-Augmented Generation (RAG) system that
 ```bash
 docker-compose up --build
 ```
-- **Chat App**: [http://localhost:8080](http://localhost:8080)
-- **Admin Dashboard**: [http://localhost:8080/admin.html](http://localhost:8080/admin.html)
-- **API Documentation**: [http://localhost:8000/docs](http://localhost:8000/docs)
 
 ## 📈 MLOps Lifecycle
 
